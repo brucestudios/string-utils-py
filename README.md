@@ -1,45 +1,53 @@
-# Jekyll Last Modified
+# String Utils
 
-A Jekyll plugin to display the last modified date for posts and pages.
+A simple Python utility for common string manipulation tasks.
 
 ## Installation
 
-Add this line to your Jekyll site's `Gemfile`:
-
-```ruby
-gem 'jekyll-last-modified'
+```bash
+pip install string-utils-py
 ```
 
-And then execute:
+Or clone the repository and install in development mode:
 
-    $ bundle
-
-Or install it yourself as:
-
-    $ gem install jekyll-last-modified
+```bash
+git clone https://github.com/brucestudios/string-utils-py.git
+cd string-utils-py
+pip install -e .
+```
 
 ## Usage
 
-In your templates, use the `last_modified_date` filter on any `Page` or `Document`:
+```python
+from string_utils.core import reverse_string, capitalize_words, remove_punctuation
 
-```liquid
-<!-- Returns the last modified time as a Time object -->
-{{ page | last_modified_date }}
+# Reverse a string
+print(reverse_string("hello"))  # "olleh"
 
-<!-- Returns the last modified time formatted as a string -->
-{{ page | last_modified_date: "%Y-%m-%d" }}
+# Capitalize each word
+print(capitalize_words("hello world"))  # "Hello World"
+
+# Remove punctuation
+print(remove_punctuation("hello, world!"))  # "hello world"
 ```
 
-## Development
+## Functions
 
-After checking out the repo, run `bin/setup` to install dependencies. Then, run `rake spec` to run the tests. You can also run `bin/console` for an interactive prompt that will allow you to experiment.
+- `reverse_string(s)`: Return the reversed string.
+- `capitalize_words(s)`: Return the string with each word capitalized.
+- `remove_punctuation(s)`: Return the string with all punctuation removed.
+- `count_words(s)`: Return the number of words in the string.
+- `is_palindrome(s)`: Check if the string is a palindrome (ignoring case and non-alphanumeric).
+- `to_snake_case(s)`: Convert a string to snake_case.
+- `to_camel_case(s)`: Convert a string to camelCase.
+- `truncate(s, length, suffix='...')`: Truncate string to given length, adding suffix if truncated.
 
-To install this gem onto your local machine, run `bundle exec rake install`. To release a new version, update the version number in `version.rb`, and then run `bundle exec rake release`, which will create a git tag for the version, push git commits and tags, and push the `.gem` file to [rubygems.org](https://rubygems.org).
+## Running Tests
 
-## Contributing
-
-Bug reports and pull requests are welcome on GitHub at https://github.com/brucestudios/jekyll-last-modified. This project is intended to be a safe, welcoming space for collaboration, and contributors are expected to adhere to the [Contributor Covenant](http://contributor-covenant.org) code of conduct.
+```bash
+python -m pytest tests/
+```
 
 ## License
 
-The gem is available as open source under the terms of the [MIT License](https://opensource.org/licenses/MIT).
+MIT
